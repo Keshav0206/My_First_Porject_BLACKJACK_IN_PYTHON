@@ -223,13 +223,11 @@ def main():
         if dealer[0][2:] == "A":
             ins = input("Do you want insurance? (y/n): ")
             if ins == "y":
-                ins_bet = bet / 2
-                if balance >= ins_bet:
-                    balance -= ins_bet
+                if balance >= bet/2:
+                    balance -= (bet/2)
                     if value_dealer == 21 and len(dealer) == 2:
-                        ins_pay = ins_bet * 2
-                        print(f"You won {ins_pay}")
-                        balance += ins_bet + payout
+                        print(f"You won {bet}")
+                        balance += bet + bet/2
                     else:
                         print("You lost the insurance")
                 else:
